@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --page: #f4f1e6;
+  --sidebar: #ebe7d9;
+  --rule: #ddd8c8;
+  --ink: #23211c;
+  --ink-soft: #57534a;
+  --muted: #8f8a7d;
+  --faint: #b3ae9f;
+  --accent: #b8742f;
+  --todo: #8a8578;
+  --done: #5f7a4c;
+  --overdue: #c0392b;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #1c1b17;
+  --sidebar: #26241e;
+  --rule: #3a372f;
+  --ink: #f3efe4;
+  --ink-soft: #c8c2b4;
+  --muted: #9c9688;
+  --faint: #6f6a60;
+  --accent: #d4924a;
+  --todo: #a39e92;
+  --done: #8eae78;
+  --overdue: #e06a5c;
+}
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-page: var(--page);
+  --color-sidebar: var(--sidebar);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-todo: var(--todo);
+  --color-done: var(--done);
+  --color-overdue: var(--overdue);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  summary {
+    font: inherit;
+  }
+}
+
+button,
+select,
+summary {
+  cursor: pointer;
+}
+
+.status-mark,
+.priority,
+.due {
+  white-space: nowrap;
+}
+
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.status-mark::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.status-mark.todo {
+  color: var(--todo);
+}
+
+.status-mark.todo::before {
+  width: 0;
+  height: 0;
+  background: none;
+  transform: none;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-bottom: 8px solid currentColor;
+}
+
+.status-mark.done {
+  color: var(--done);
+}
+
+.status-mark.done::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: none;
+}
+
+.status-mark.in_progress {
+  color: var(--accent);
+}
+
+.status-mark.client_review {
+  color: var(--ink);
+}
+
+.status-mark.client_review::before {
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  transform: none;
+}
+
+.status-mark.blocked {
+  color: var(--overdue);
+}
+
+.status-mark.blocked::before {
+  width: 8px;
+  height: 8px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 8px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 8px no-repeat;
+  transform: rotate(45deg);
+}
+
+.priority {
+  color: var(--ink-soft);
+}
+
+.priority.low {
+  color: var(--faint);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.priority.high {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.priority.urgent {
+  color: var(--overdue);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.due {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.due.is-overdue {
+  color: var(--overdue);
+}

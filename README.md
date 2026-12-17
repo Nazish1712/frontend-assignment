@@ -24,14 +24,12 @@ All names, clients and brands in this repo are made up.
 
 ## Run it
 
-No install needed. From this folder:
-
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Then open the local URL Vite prints. The page reads `data/work-items.json` and `data/people-and-clients.json`.
 
 ## The data
 
