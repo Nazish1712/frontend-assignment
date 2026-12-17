@@ -1,26 +1,36 @@
 # Frontend assignment: "What do I do first?"
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+All work is one screen for a person opening the tracker at 10am. It uses the 50 jobs in `data/`, across 5 clients. Names, clients, and brands are made up.
 
 ![The starting screen](docs/starting-screen.png)
 
-All names, clients and brands in this repo are made up.
+## The 3 questions
 
-## Your task
+1. **What is already late?** The Overdue count is at the top, in red. The Overdue tab lists those jobs, and late dates stay red in the list.
+2. **What is blocked?** The Blocked count is beside Overdue. The Blocked tab lists those jobs, and blocked rows use a red mark.
+3. **How much work is open?** Total jobs is the first number on the screen. The All tab shows that full list.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+Those three numbers are counted from the jobs that match the current search, client, and owner. Clicking a number selects that tab.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+## What I removed, grouped, and moved
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+**Removed.** The original list gave every job the same weight, so late and blocked work was buried. I took that flat list off the top of the screen. I also removed the full-width gray lines between the title, the counts, and the tabs, so the underline on the selected count or tab is the thing you notice.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+**Grouped.** Total, Overdue, and Blocked sit together at the top, because those are the three answers. The other statuses (Due today, Urgent, In progress, Completed) are tabs under them, not separate lists, so you do not have to scroll through four groups to see one job. Search, client, and owner filter the same list and stack: choosing a client does not clear the owner or the tab. Client and owner sit side by side.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+**Moved.** Id, brand, type, and priority are behind a click on the row. Title, client, status, owners, and due stay visible, so nothing from the data is dropped. Done jobs sort to the bottom. Earlier due dates come first. On a laptop, the data-view menu and the light/dark control sit on the right, level with All work. On a phone they sit in the top bar, and Workspace opens the sidebar over the page. The sidebar is a map of the studio. It does not filter the list. Client filtering is the client menu above the jobs.
 
-**AI tools are allowed.** Add a short note on how you used them.
+No fields were added to the data.
+
+## What the page does
+
+- Laptop and phone layouts, and a light and dark theme. The choice is saved in the browser.
+- Jobs, people, and clients are read from `data/work-items.json` and `data/people-and-clients.json`. Filters run on that data.
+- The data-view menu has three states: Normal (50 jobs), Empty (no jobs), and Overloaded (each job copied five times, 250 jobs). Changing the view clears the filters.
+
+## How I used AI
+
+I decided the three questions, the layout, and which job details stay on the row. I used Cursor to speed up the React and Tailwind setup and to try changes, then kept or dropped them myself.
 
 ## Run it
 
@@ -29,28 +39,9 @@ npm install
 npm run dev
 ```
 
-Then open the local URL Vite prints. The page reads `data/work-items.json` and `data/people-and-clients.json`.
+Then open the local URL Vite prints.
 
 ## The data
 
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
+- `data/work-items.json`: `today` (treated as the current date, 2026-11-20) and the 50 items. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials), and `due` (YYYY-MM-DD).
 - `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
