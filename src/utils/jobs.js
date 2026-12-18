@@ -28,10 +28,8 @@ export function ownerNames(item) {
   return item.owners.map((initials) => peopleByInitials[initials]?.name || initials).join(", ");
 }
 
-export function jobsForMode(items, mode) {
-  if (mode === "empty") return [];
-  if (mode === "normal") return items;
-
+// Create 5 copies of each job
+function overloadedJobs(items) {
   const jobs = [];
 
   items.forEach((job) => {
@@ -45,10 +43,52 @@ export function jobsForMode(items, mode) {
   return jobs;
 }
 
-export function compareJobs(a, b) {
-  if (a.status === "done" && b.status !== "done") return 1;
-  if (a.status !== "done" && b.status === "done") return -1;
-  if (a.due < b.due) return -1;
-  if (a.due > b.due) return 1;
-  return 0;
+// Arrange jobs by earliest date
+function sortByDate(jobs) {
+  jobs.sort((a, b) => {
+    if (a.due < b.due) return -1;
+    if (a.due > b.due) return 1;
+
+    return 0;
+  });
+
+  return jobs;
+}
+
+// Put completed jobs at the bottom
+function completedLast(jobs) {
+  const pending = [];
+  const completed = [];
+
+  jobs.forEach((job) => {
+    if (job.status === "done") {
+      completed.push(job);
+    } else {
+      pending.push(job);
+    }
+  });
+
+  return [...pending, ...completed];
+}
+
+// Main function
+export function jobsForMode(items, mode) {
+  // Empty mode
+  if (mode === "empty") {
+    return [];
+  }
+
+  // Normal mode
+  let jobs = [...items];
+
+  // Overloaded mode
+  if (mode === "overloaded") {
+    jobs = overloadedJobs(items);
+  }
+
+  // Arrange the jobs
+  jobs = sortByDate(jobs);
+  jobs = completedLast(jobs);
+
+  return jobs;
 }
